@@ -6,11 +6,11 @@
 }
 
 .robot-hero .hero-copy { padding-top: 0; }
-.robot-hero .footnote { color: #9ca897; }
+.robot-hero .footnote { color: #958cb3; }
 
 .robot-card {
-  border: 1px solid #3b4836;
-  background: #171f16;
+  border: 1px solid #38324c;
+  background: #171520;
   box-shadow: 0 22px 64px #0005;
   overflow: hidden;
 }
@@ -19,7 +19,7 @@
   position: relative;
   min-height: 290px;
   aspect-ratio: 1.38;
-  background: radial-gradient(ellipse, #35442a, #141a13 75%);
+  background: radial-gradient(ellipse, #302a44, #14121b 75%);
 }
 
 .robot-portrait img {
@@ -35,7 +35,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, #101710 0%, #101710aa 19%, transparent 46%);
+  background: linear-gradient(0deg, #111017 0%, #111017aa 19%, transparent 46%);
 }
 
 .robot-card-heading {
@@ -45,14 +45,14 @@
 }
 
 .robot-card-heading h2 { margin: 0; font-size: clamp(21px, 2.35vw, 29px); }
-.robot-card-heading small { color: #bdcbb6; font: 12px var(--mono); }
+.robot-card-heading small { color: #b9b4cd; font: 12px var(--mono); }
 
 .robot-card-console {
   padding: 18px 22px 22px;
-  border-top: 1px solid #3b4836;
+  border-top: 1px solid #38324c;
 }
 
-.robot-answer { min-height: 112px; color: #d8e0d3; font-size: 14px; }
+.robot-answer { min-height: 112px; color: #d5d2e1; font-size: 14px; }
 .robot-answer p { margin: 0 0 6px; }
 .robot-answer a { color: var(--acid); text-decoration: underline; text-underline-offset: 4px; }
 .robot-prompts { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -60,9 +60,9 @@
 .robot-prompts button {
   min-height: 40px;
   padding: 6px 12px;
-  border: 1px solid #647456;
+  border: 1px solid #5a5179;
   border-radius: 3px;
-  background: #20291d;
+  background: #1f1c2a;
   color: var(--paper);
   font: 700 12px var(--sans);
   cursor: pointer;
@@ -79,4 +79,82 @@
   .robot-answer { min-height: 96px; }
   .robot-card-console { padding-inline: 16px; }
   .robot-card-heading { inset-inline: 16px; }
+}
+
+/* The observatory uses midnight glass, brass rims and cool reflected light. */
+:root {
+  --bg: #100d20;
+  --acid: #f3d899;
+  --paper: #f6efff;
+  --muted: #b6abc9;
+  --line: #413552;
+}
+body {
+  background:
+    radial-gradient(ellipse at 76% 6%, #51307560, transparent 32rem),
+    radial-gradient(ellipse at 5% 32%, #12444e48, transparent 31rem),
+    #100d20;
+}
+.site-header { border-color: #b18b5155; }
+.robot-hero { perspective: 1200px; }
+.hero h1, .section-heading h2, .foundation h2, .experience-inner h2, .contact h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.055em;
+}
+.hero h1 em, .section-heading h2 em, .contact h2 em { color: #ead8ff; font-style: italic; }
+.robot-card {
+  border-radius: 44% 44% 22px 22px / 24% 24% 22px 22px;
+  border: 1px solid #c1a476;
+  background: linear-gradient(145deg, #30203e, #171328 58%, #162934);
+  box-shadow: inset 0 1px 3px #ffe4b477, 0 6px 0 #49374c, 0 8px 0 #80604d, 0 32px 58px #070412bb, 0 0 75px #9860cf22;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .17s ease-out;
+}
+.robot-portrait { aspect-ratio: 1.12; isolation: isolate; }
+.robot-portrait img { object-position: center 42%; }
+.robot-portrait::after { background: linear-gradient(0deg,#20162d,transparent 36%); }
+.robot-card-heading h2 { font-family: Georgia,serif; font-weight: 400; }
+.celestial-orbits {
+  position: absolute; z-index: 1; inset: 8% 8% 13%; pointer-events: none;
+  perspective: 500px;
+}
+.celestial-orbits i {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid #edcf9688; border-top-color: transparent;
+  transform: rotateZ(-24deg) rotateX(63deg);
+  box-shadow: 0 2px 5px #ffde9d33;
+  animation: astrolabe 9s ease-in-out infinite alternate;
+}
+.celestial-orbits i + i { inset: 8%; animation-direction: alternate-reverse; border-color: #b9eafe66 transparent; }
+@keyframes astrolabe {
+  from { transform: rotateZ(-26deg) rotateX(62deg); }
+  to { transform: rotateZ(18deg) rotateX(75deg); }
+}
+.robot-card-console { background: linear-gradient(145deg,#2d2039,#151424); border-color: #ad8a6450; }
+.robot-prompts button, .header-contact, .assistant-suggestions button {
+  border-radius: 18px; border-color: #8c7296; background: linear-gradient(#3b304b,#211b30);
+  color: #fff3ff; box-shadow: inset 0 1px #ffffff19, 0 2px 0 #080710;
+}
+.robot-prompts button[aria-pressed=true], .button-primary, .assistant-form button {
+  color: #271c29; background: linear-gradient(145deg,#ffebba,#d0a66b); border-radius: 18px;
+  box-shadow: inset 0 1px #fff6da, 0 3px 0 #785b39, 0 8px 18px #0004;
+}
+.intro-band { background: linear-gradient(115deg,#ded0ed,#e5cba3); }
+.stage-icon, .impact-card, .project-card, .education-card, .assistant-panel {
+  border-radius: 15px; box-shadow: inset 0 1px #f2dcff30, 0 4px 0 #0c0b15, 0 15px 35px #08061355;
+}
+.stage-icon, .impact-card, .project-card, .assistant-panel {
+  background: linear-gradient(135deg,#30253d,#181728 70%,#18252c);
+  border-color: #685373;
+}
+.education-card { background: linear-gradient(130deg,#d6c5ea,#e2c497); }
+.project-visual { background: radial-gradient(ellipse at 28% 12%,#6b588b,transparent 52%),linear-gradient(135deg,#382846,#102b33); }
+.empty-visual-mark { transform: rotate(12deg); color: #efdaa9; text-shadow: 2px 3px #604964; }
+.assistant-launcher { background: linear-gradient(140deg,#392b49,#171323); border-color: #cba66b; }
+.bot-avatar { background: #191326; overflow: hidden; border: 1px solid #d5b476; }
+.bot-avatar img { width:100%; height:100%; object-fit:cover; transform: scale(1.28); }
+@media (prefers-reduced-motion:reduce) {
+  .celestial-orbits i { animation: none; }
+  .robot-card { transform: none; }
 }
