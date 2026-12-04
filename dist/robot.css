@@ -1,0 +1,82 @@
+.robot-hero {
+  min-height: clamp(640px, calc(100svh - 78px), 850px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(22px, 5vw, 76px);
+  padding-block: 48px;
+}
+
+.robot-hero .hero-copy { padding-top: 0; }
+.robot-hero .footnote { color: #9ca897; }
+
+.robot-card {
+  border: 1px solid #3b4836;
+  background: #171f16;
+  box-shadow: 0 22px 64px #0005;
+  overflow: hidden;
+}
+
+.robot-portrait {
+  position: relative;
+  min-height: 290px;
+  aspect-ratio: 1.38;
+  background: radial-gradient(ellipse, #35442a, #141a13 75%);
+}
+
+.robot-portrait img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.robot-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #101710 0%, #101710aa 19%, transparent 46%);
+}
+
+.robot-card-heading {
+  position: absolute;
+  inset: auto 22px 14px;
+  z-index: 1;
+}
+
+.robot-card-heading h2 { margin: 0; font-size: clamp(21px, 2.35vw, 29px); }
+.robot-card-heading small { color: #bdcbb6; font: 12px var(--mono); }
+
+.robot-card-console {
+  padding: 18px 22px 22px;
+  border-top: 1px solid #3b4836;
+}
+
+.robot-answer { min-height: 112px; color: #d8e0d3; font-size: 14px; }
+.robot-answer p { margin: 0 0 6px; }
+.robot-answer a { color: var(--acid); text-decoration: underline; text-underline-offset: 4px; }
+.robot-prompts { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.robot-prompts button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #647456;
+  border-radius: 3px;
+  background: #20291d;
+  color: var(--paper);
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+
+.robot-prompts button:hover { border-color: var(--acid); }
+.robot-prompts button[aria-pressed="true"] { background: var(--acid); color: var(--ink); }
+.robot-card :is(a, button):focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+
+@media (max-width: 650px) {
+  .robot-hero { min-height: 0; gap: 30px; }
+  .robot-hero h1 { font-size: clamp(44px, 10.5vw, 55px); }
+  .robot-portrait { min-height: 240px; }
+  .robot-answer { min-height: 96px; }
+  .robot-card-console { padding-inline: 16px; }
+  .robot-card-heading { inset-inline: 16px; }
+}
