@@ -7,5 +7,5 @@
     "strict": true,
     "noEmitOnError": true
   },
-  "files": ["src/robot.ts"]
+  "files": ["src/robot.ts", "src/depth.ts"]
 }
