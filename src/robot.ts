@@ -14,31 +14,13 @@
       section: "#stack",
     },
     career: {
-      text: "Robert has 9+ years across software and data engineering. His recent backend work at AnchorStackTech reduced p95 data latency by 32%.",
+      text: "Robert has 10 years across software and data engineering. His recent backend work at AnchorStackTech reduced p95 data latency by 32%.",
       label: "View career and education",
       section: "#experience",
     },
   };
 
   const answer = document.querySelector<HTMLElement>("#robot-answer");
-  const card = document.querySelector<HTMLElement>(".robot-card");
-  const motionAllowed = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-  if (card) {
-    const resetTilt = () => {
-      card.style.removeProperty("--tilt-x");
-      card.style.removeProperty("--tilt-y");
-    };
-    card.addEventListener("pointermove", (event) => {
-      if (!motionAllowed.matches) return;
-      const bounds = card.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      card.style.setProperty("--tilt-x", `${-y * 9}deg`);
-      card.style.setProperty("--tilt-y", `${x * 13}deg`);
-    });
-    card.addEventListener("pointerleave", resetTilt);
-    motionAllowed.addEventListener("change", resetTilt);
-  }
   if (!answer) return;
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-robot-topic]");
 

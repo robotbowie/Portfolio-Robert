@@ -58,10 +58,9 @@ function renderProject(project) {
   card.append(visual, copy);
   return card;
 }
-if (projects.length) projects.forEach((project) => grid.append(renderProject(project)));
-else {
-  const template = document.querySelector("#empty-project-template");
-  for (let i = 0; i < 3; i += 1) grid.append(template.content.cloneNode(true));
+if (projects.length) {
+  document.querySelector("#case-studies").hidden = false;
+  projects.forEach((project) => grid.append(renderProject(project)));
 }
 document.querySelector("#year").textContent = new Date().getFullYear();
 
@@ -117,7 +116,7 @@ function addAssistantMessage(text, sender, link) {
 function answerFor(question) {
   const q = question.toLowerCase();
   if (/career|experience|role|company|history/.test(q) && /education|degree|university|school/.test(q)) return {
-    text: "Robert has 9+ years across software and data engineering, from Sketch Development through BairesDev and Diffco to his most recent role at AnchorStackTech. He earned a B.S. in Computer Science and Mathematics from the University of Houston–Downtown in 2016.",
+    text: "Robert has 10 years across software and data engineering, from Sketch Development through BairesDev and Diffco to his most recent role at AnchorStackTech. He earned a B.S. in Computer Science and Mathematics from the University of Houston–Downtown in 2016.",
     link: { label: "View career & education", href: "#experience" }
   };
   if (/education|degree|university|school/.test(q)) return {
@@ -125,12 +124,12 @@ function answerFor(question) {
     link: { label: "See education", href: "#experience" }
   };
   if (/career|experience|role|company|history/.test(q)) return {
-    text: "Robert has 9+ years across software and data engineering. His path includes Sketch Development, BairesDev, Diffco, and most recently AnchorStackTech.",
+    text: "Robert has 10 years across software and data engineering. His path includes Sketch Development, BairesDev, Diffco, and most recently AnchorStackTech.",
     link: { label: "View career & education", href: "#experience" }
   };
   if (/project|portfolio|demo|work sample/.test(q)) return {
-    text: "The project area is ready for real case studies. Details are still being added, so I won’t invent project examples.",
-    link: { label: "See project slots", href: "#work" }
+    text: "At AnchorStackTech, Robert’s backend work reduced p95 data latency by 32%. Expanded test coverage reduced escaped defects by 29%.",
+    link: { label: "See engineering impact", href: "#work" }
   };
   if (/contact|email|reach|hire/.test(q)) return {
     text: "You can reach Robert by email. The contact link will open your email app.",
@@ -141,7 +140,7 @@ function answerFor(question) {
     link: { label: "Explore the systems view", href: "#approach" }
   };
   return {
-    text: "I can point you to Robert’s AI engineering approach, project slots, career history, education, or contact details. Try one of the suggested questions below."
+    text: "I can point you to Robert’s AI engineering approach, engineering results, career history, education, or contact details. Try one of the suggested questions below."
   };
 }
 
