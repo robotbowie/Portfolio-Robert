@@ -1,18 +1,22 @@
 # Robert Bowie AI Engineer Portfolio
 
-A buildless, static portfolio starter. The site is intentionally data driven so project case studies can be added without changing the page layout.
+A portfolio with an optional Node.js backend for open-ended AI chat. Project case studies are data driven.
 
 ## Preview
 
-Open `dist/index.html` in a browser. The page uses only local HTML, CSS, JavaScript, and inline SVG; there are no package installs or external assets.
+Use Node.js 22 or newer and run `node server/local.mjs` from this directory. Open [the local preview](http://127.0.0.1:4180/). The command starts both the preview and llama.cpp on loopback. If the model is still loading, close and reopen the assistant to check again.
 
-## Build the robot guide
+Place the Windows llama.cpp distribution in the sibling folder `portfolio-local-ai/llama/`. The launcher prefers Qwen3-4B at `portfolio-local-ai/portfolio-model.gguf` and can also use a compact GGUF model at `portfolio-local-ai/portfolio-small.gguf`. These files sit outside the Git checkout. Each request passes up to four recent exchanges plus the new question to the local model.
 
-The portrait is a still image. The guide's selectable answers live in `src/robot.ts`. With TypeScript installed, run `tsc -p tsconfig.json` from this directory after editing the guide. The browser uses the compiled `dist/robot.js`.
+To use the OpenAI backend instead, set `ASSISTANT_PROVIDER=openai` and `OPENAI_API_KEY` in the server environment, then run `node server/preview.mjs`. `OPENAI_MODEL` optionally overrides `gpt-5-mini`.
+
+## Build the interactive components
+
+Run `tsc -p tsconfig.json` after changing the engineering brief in `src/robot.ts` or the animated sky and hologram in `src/depth.ts`.
 
 ## Add a project
 
-Edit `dist/projects.js` and add a project object to `projects`. Fields are `title`, `summary`, `kind`, `stack` (array), `outcome`, and optional `links` (array of `{label, href}`). Remove the empty state copy in `dist/app.js` only after adding real projects.
+Edit `dist/projects.js` and add a project object to `window.portfolioProjects`. Fields are `title`, `summary`, `kind`, `stack` (array), `outcome`, and optional `links` (array of `{label, href}`).
 
 ## Site plan
 
@@ -20,4 +24,4 @@ See [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md) for the content plan and the informat
 
 ## Hosting
 
-The static output is `dist/`. `.openai/hosting.json` connects this source to the private Sites draft.
+The current Sites configuration serves static files from `dist/`. Hosted AI replies require a server deployment with a same-origin `/api/assistant` endpoint and access to a model. The local Node and llama.cpp servers bind to loopback for preview.

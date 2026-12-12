@@ -14,7 +14,7 @@
       section: "#stack",
     },
     career: {
-      text: "Robert has 10 years across software and data engineering. His recent backend work at AnchorStackTech reduced p95 data latency by 32%.",
+      text: "Robert has 10 years across software and data engineering. His latest contract was at Turing, building Python services and evaluation systems.",
       label: "View career and education",
       section: "#experience",
     },
