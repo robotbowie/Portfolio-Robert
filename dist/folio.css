@@ -170,6 +170,7 @@
 .roles h3 a { display:inline-block; }
 .roles h3 a:is(:hover,:focus-visible) { color:var(--acid); }
 .roles p { margin:0; color:var(--muted); font-size:14px; }
+.roles .role-highlight { max-width:62ch; margin-top:8px; color:#d6e4fa; font-size:.9375rem; }
 .company-period { text-align:right; }
 .company-period span { color:var(--acid); font:500 .875rem/1.5 "IBM Plex Mono",Consolas,monospace; }
 .degree-card {
@@ -216,6 +217,9 @@
 .copy-email:is(:hover,:focus-visible) { border-color:var(--acid); }
 .copy-status { display:block; color:var(--acid); font-size:.875rem; }
 .copy-status:not(:empty) { margin-top:6px; }
+.contact-profiles { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:18px; }
+.contact-profiles a { color:#c0e8f5; font-size:.875rem; text-decoration:underline; text-underline-offset:.2em; }
+.contact-profiles a:is(:hover,:focus-visible) { color:var(--acid); }
 .colophon { padding:24px 0; gap:16px; font-size:13px; color:var(--muted); }
 .folio :focus-visible { outline:3px solid #478de2; outline-offset:3px; }
 @media(max-width:860px) {

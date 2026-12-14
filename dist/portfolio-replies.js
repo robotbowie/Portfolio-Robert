@@ -1,9 +1,11 @@
 (() => {
   const { projects, roles } = globalThis.portfolio;
+  const { contactEmail, location } = globalThis.hiring;
   const normalize = text => text.toLowerCase().replace(/[’']/g, "").replace(/[^\p{L}\p{N}+#]+/gu, " ").trim();
   const ownerAliases = /\b(?:the )?(?:robot (?:jackson )?bowie|robert(?: jackson)?(?: bowie)?)(s?)\b/g;
   const ownerQuestion = text => normalize(text).replace(ownerAliases, "robert$1");
-  const ownerIntro = "Robert Jackson Bowie is a senior full-stack and AI engineer with ten years of experience. His work spans production APIs, AI model evaluation, and search systems that cite their sources.";
+  const ownerIntro = "Robert Jackson Bowie is a senior backend and full-stack engineer with ten years of experience. He builds APIs and distributed systems in Python, TypeScript, and Java and deploys LLM and retrieval-augmented generation pipelines on AWS.";
+  const education = "Robert earned a Bachelor of Science in Computer Science and Mathematics from the University of Houston–Downtown in Houston, Texas. He attended from August 2013 to August 2016.";
   const omegaIntro = "I’m Omega, the AI assistant for Robert Jackson Bowie’s portfolio. I can answer questions about his work and availability or help with general questions.";
   const greeting = /^(?:hi|hey|hello|good morning|good afternoon|good evening)(?: (?:there|omega))?(?=[\s,!.?]|$)[\s,!.?]*/i;
   const leadIn = /^(?:(?:ok(?:ay)?|alright|got it|sounds good|sure|great|thank you|thanks|thx)[\s,.!?]+)+(?=(?:who|what|when|where|why|how|can|could|would|do|does|is|are|tell|show|explain|describe|introduce|please)\b)/i;
@@ -14,6 +16,8 @@
   const startup = /\b(?:startups?|early stage (?:company|companies|business|ventures?|teams?)|venture backed (?:company|companies|business|ventures?|teams?))\b/;
   const careerLink = { href: "#experience", label: "View career timeline" };
   const experienceTopics = [
+    [/\b(?:testing|pytest|junit|jest|playwright|tdd|test driven development|code review)\b/, "Robert lists Pytest, JUnit, Jest, and Playwright. His engineering practice includes test-driven development and code reviews.", "#stack", "See testing and quality skills"],
+    [/\b(?:oauth|jwt|event driven architecture|api security)\b/, "Robert’s architecture experience includes microservices, distributed systems, and event-driven architecture. His API security stack includes OAuth 2.0 and JWT.", "#stack", "See architecture and security skills"],
     [/\b(?:enterprise|large companies|big companies|corporate clients)\b/, "At Turing, Robert built evaluation and document retrieval systems for enterprise clients. Earlier at TDK Technologies, he built Java services that connected an industrial storefront with inventory and order systems.", "#case-studies", "Browse case studies"],
     [/\b(?:mentor\w*|coach\w*|technical leadership|team leadership|leadership experience|led (?:a |the )?team|manage (?:a |the )?team)\b/, "At TDK Technologies, Robert mentored client developers on test-driven development and JUnit, then helped hand the system over to their team. His portfolio documents technical leadership and mentoring. It doesn’t list a formal people-management role.", "#project-7", "Read the Triad case study"],
     [/\b(?:cloud|aws|kubernetes|docker|devops|terraform|ci cd|deploy\w*)\b/, "Robert moved Cortex onto AWS EKS without downtime for daily users. The project used Docker, Kubernetes, and Terraform. He also set up health checks, monitoring, and deployment pipelines.", "#project-5", "Read the Cortex case study"],
@@ -96,8 +100,8 @@
     const asksAboutRole = /\b(?:work(?:ed|ing)? (?:at|for)|role at|job at|position at|employed by|do (?:at|for)|when|how long)\b/;
     const role = roles.find(([company]) => ` ${question} `.includes(` ${normalize(company).replace(/^the /, "")} `));
     if (role && asksAboutRole.test(question)) {
-      const [company, title, dates] = role;
-      return { reply: `Robert worked at ${company} as a ${title.replace(" · Contract", " on contract")} from ${dates.replace(" – ", " to ")}.`, link: careerLink };
+      const [company, title, dates, workLocation, highlight] = role;
+      return { reply: `Robert worked at ${company} as a ${title.replace(" · Contract", " on contract")} from ${dates.replace(" – ", " to ")}. Work location: ${workLocation}.\n\n${highlight}`, link: careerLink };
     }
     if (startup.test(previous) && /^(?:and )?(?:which (?:company|one|ones|startup)(?: was (?:that|it))?|what did he do there|what was his role there|tell me more)(?: please)?$/.test(question)) {
       return { reply: "Factom was the startup Robert worked for directly. He built its Java integration layer so enterprise systems could use the platform to verify documents. At Diffco, he also worked with startup founders to take full-stack and AI products from architecture to launch.", link: { href: "#project-8", label: "Read the Factom case study" } };
@@ -109,7 +113,7 @@
       return { reply: "Robert worked at The BHW Group, Factom, TDK Technologies, Diffco, and most recently Turing. His roles moved from web and mobile development into enterprise Java, full-stack products, and production AI.", link: careerLink };
     }
     if (aboutRobert && /\b(?:resume|cv)\b/.test(question)) {
-      return { reply: "The career timeline covers Robert’s roles and dates. To request his résumé, email robert.bow209@outlook.com.", link: { href: "#contact", label: "Contact Robert" } };
+      return { reply: `The career timeline covers Robert’s roles and dates. To request his résumé, email ${contactEmail}.`, link: { href: "#contact", label: "Contact Robert" } };
     }
     if (aboutRobert && asksAboutExperience.test(question)) {
       const matches = experienceTopics.filter(([pattern]) => pattern.test(question));
@@ -242,10 +246,14 @@
       return { reply: "Sure. What would you like to know more about?" };
     }
     if (!project && /\b(contact|reach|email|get in touch)\b/.test(question) && (asksAboutWork || /^(contact|email|contact info)$/.test(question))) {
-      return { reply: "You can reach Robert at robert.bow209@outlook.com.", link: { href: "#contact", label: "Contact Robert" } };
+      return { reply: `You can reach Robert at ${contactEmail}.`, link: { href: "#contact", label: "Contact Robert" } };
     }
     if (!project && /\b(graduat\w*|degree|study|education|college|university)\b/.test(question) && asksAboutWork) {
-      return { reply: "Robert earned a B.S. in Computer Science and Mathematics from the University of Houston–Downtown in 2016.", link: { href: "#education", label: "See education" } };
+      return { reply: education, link: { href: "#education", label: "See education" } };
+    }
+    if (!project && /\blinkedin\b|\bgithub\b(?! (?:actions|copilot))/.test(question) &&
+        (asksAboutWork || /^(?:linkedin|github|linkedin profile|github profile)$/.test(question))) {
+      return { reply: "You’ll find Robert’s LinkedIn and GitHub profiles in the Contact section. His GitHub username is robotbowie.", link: { href: "#contact", label: "See professional profiles" } };
     }
     if (/\b(clients?|customers?)\b/.test(question) && /\b(turing|nda|confidential)\b/.test(question) &&
         /\b(who|which|identit\w*|names?)\b/.test(question)) {
@@ -331,8 +339,8 @@
       return { reply: ownerIntro, link: { href: "#about", label: "Read about Robert" } };
     }
     if (!current.length && asksAboutWork &&
-        /\b(?:(?:roberts|his) (?:(?:technical )?skills|tech stack)|(?:languages|technologies|frameworks) does (?:robert|he) use|what does (?:robert|he) work with)\b/.test(question)) {
-      return { reply: "Robert’s backend work includes Python, Java, Go, Node.js, and .NET. He also works with TypeScript and React on the frontend, and has hands-on experience with RAG, AI agents, and LLM evaluation.", link: { href: "#stack", label: "See the Tech Stack" } };
+        /\b(?:(?:roberts|his) (?:(?:technical )?skills|tech stack)|(?:languages|technologies|frameworks) does (?:robert|he) use|(?:technical )?skills does (?:robert|he) have|what does (?:robert|he) work with)\b/.test(question)) {
+      return { reply: "Robert specializes in Python, TypeScript, and Java. He builds backend services with FastAPI, Django, Spring Boot, and NestJS, and works with React and Next.js on the frontend. His AI stack includes RAG, hybrid search, function calling, structured outputs, and LLM evaluation.", link: { href: "#stack", label: "See the Tech Stack" } };
     }
     if (!project && asksAboutWork && /\b(?:what|which|see|show|examples|overview|interested|looking|curious)\b/.test(question) && /\b(?:projects|case studies)\b/.test(question)) {
       return { reply: "If you’re interested in AI, start with Robert’s code evaluation or knowledge retrieval projects. For backend engineering, look at his financial microservices work. SaveIT is a good example of how he combined AI document extraction with a full-stack product.", link: { href: "#case-studies", label: "Browse case studies" } };
@@ -350,8 +358,8 @@
     const catalog = projects.map(({ title, company, summary }) => `${title} (${company}): ${summary.replace(/^I /, "Robert ")}`).join("\n");
     const hiringReference = !selected.length && /\b(hire|hiring|recruit\w*|interview|career|contract|role|availability|leav\w*|left)\b/.test(question)
       ? `\nHiring details:\n${globalThis.hiring.reference()}` : "";
-    return `Robert Jackson Bowie is a senior full-stack and AI engineer in ${globalThis.hiring.location}, with ten years of experience. He earned a B.S. in Computer Science and Mathematics at the University of Houston–Downtown in 2016. Contact: robert.bow209@outlook.com.
-Career history (company, role, dates, location):\n${roles.map(role => role.join(" | ")).join("\n")}
+    return `${ownerIntro} Based in ${location}. ${education} Contact email: ${contactEmail}.
+Career history (company, role, dates, location, contribution):\n${roles.map(role => role.join(" | ")).join("\n")}
 Project index (the three Turing clients and apps are private under NDA):\n${catalog}
 ${selected.slice(0, 2).map(({ title, dates, team, skills, development }) =>
   [title, dates, `${development.months} months`, `Team of ${team}: ${development.team}`, skills, development.goal, development.challenge, ...development.approach, development.ownership, development.outcome].join(" | ")).join("\n")}${hiringReference}`;

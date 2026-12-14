@@ -656,31 +656,36 @@ globalThis.portfolio = {
       "Turing",
       "Senior Python Developer · Contract",
       "Sep 2024 – Oct 2026",
-      "Remote, US"
+      "Remote, US",
+      "Standardized code reviews, OpenTelemetry tracing, and containerized deployments across remote engineering teams."
     ],
     [
       "Diffco",
       "Full Stack & AI Engineer",
       "Aug 2021 – Aug 2024",
-      "Austin, TX · Hybrid"
+      "Sunnyvale, CA · Remote from Austin, TX",
+      "Shortened feature release cycles by about 40% with automated testing and CI/CD. Mentored junior developers through code reviews and design discussions."
     ],
     [
       "TDK Technologies",
       "Backend Developer · Contract",
       "Apr 2020 – Jul 2021",
-      "Remote, US"
+      "Chesterfield, MO · Remote, US",
+      "Automated Docker builds and AWS deployments, and paired with client engineers on code reviews and integration testing."
     ],
     [
       "Factom",
       "Java / Enterprise Integration Developer",
       "Feb 2019 – Mar 2020",
-      "Austin, TX"
+      "Onsite · Austin, TX",
+      "Built Java integrations and Python verification tools to help enterprise clients validate documents and audit records."
     ],
     [
       "The BHW Group",
       "Web & Mobile Developer",
       "Sep 2016 – Jan 2019",
-      "Austin, TX"
+      "Onsite · Austin, TX",
+      "Built cross-platform mobile apps and automated client data onboarding with Python migration scripts."
     ]
   ]
 };

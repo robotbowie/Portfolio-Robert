@@ -1,5 +1,6 @@
 (() => {
-  const location = "Winter Park, FL";
+  const location = "Pflugerville, TX";
+  const contactEmail = "jacksonbowie1993@gmail.com";
   const entries = [
     ["Work authorization", "Robert is a U.S. citizen and does not need employer sponsorship.", /\b(?:work authori[sz]\w*|sponsor\w*|citizen\w*|right to work|authori[sz]ed to work|work visa|eligible to work)\b/],
     ["Hourly rate", "Robert’s target rate is $55–$65 USD per hour.", /\b(?:hourly rate|billing rate|pay rate|rate range|salary|compensation|how much do(?:es)? (?:you|he|robert) charge|what (?:is|are) (?:your|his|roberts) rates?|whats (?:your|his|roberts) rate|rate per hour|charge per hour)\b/],
@@ -8,13 +9,13 @@
     ["Start date", "Robert is available to start immediately.", /\b(?:start date|notice period|can (?:you|he|robert) start|when (?:are you|is he|is robert) available to start|available immediately|immediate start|ready to start|how soon (?:could|can|would) (?:he|robert|you) (?:start|begin)|(?:earliest|soonest) (?:he|robert|you) can start)\b/],
     ["Weekly commitment", "Robert can commit 40 hours per week with flexibility in how those hours are scheduled.", /\b(?:weekly hours|weekly commitment|hours (?:per|a|each) week|how many hours can (?:you|he|robert) (?:work|commit)|40 hours|part time|full time hours)\b/],
     ["Time zone", "Robert works on Eastern Time and can adjust his schedule when the team needs time-zone overlap.", /\b(?:time ?zones?|est|edt|eastern time|working hours|schedule flexibility|time overlap)\b/],
-    ["Location and remote work", "Robert is based in Winter Park, Florida, and is looking for fully remote work.", /\b(?:work location|fully remote|full remote|remote work|work remotely|hybrid|on site|onsite|where (?:are you|is he|is robert) (?:based|located)|wheres (?:he|robert) (?:based|located)|where do(?:es)? (?:you|he|robert) (?:work|live)|work from home|open to remote)\b/],
+    ["Location and remote work", "Robert is based in Pflugerville, Texas, and is looking for fully remote work.", /\b(?:work location|fully remote|full remote|remote work|work remotely|hybrid|on site|onsite|where (?:are you|is he|is robert) (?:based|located)|wheres (?:he|robert) (?:based|located)|where do(?:es)? (?:you|he|robert) (?:work|live)|work from home|open to remote)\b/],
     ["Travel", "Robert is available to travel up to 10% for work.", /\b(?:available to travel|open to travel|willing to travel|work travel|travel (?:availability|requirements|for work)|business trips?|(?:can|will|do|does) (?:you|he|robert) travel|how (?:often|much) can (?:you|he|robert) travel)\b|^travel$/],
     ["On-call support", "Yes. Robert is open to on-call, evening, and weekend support.", /\b(?:on call|after hours|weekends?|evenings?)\b/],
     ["Role preference", "Robert is open to senior engineering roles and especially interested in technical lead opportunities across backend, full-stack, and AI engineering.", /\b(?:lead roles?|lead position|technical lead|role preference|next role|what roles?|what (?:kind|type) of role|looking for (?:a|in your|in his) (?:next |new )?role)\b/],
     ["Industry interests", "Robert is especially interested in finance, SaaS, and healthcare, and is open to projects in other industries.", /\b(?:industries|industry interests|sectors|kinds of projects|best fit projects|interested in (?:finance|saas|healthcare))\b/],
     ["Work samples", "Start with the portfolio case studies. They describe Robert’s role, the technical decisions he made, and the results he can share.", /\b(?:work samples?|code samples?|portfolio examples|examples of (?:your|his|roberts) work|proof of work|project demos?)\b/],
-    ["Interview availability", "Robert is available Monday through Friday, 9:00 a.m. to 6:00 p.m. Eastern Time. Email robert.bow209@outlook.com to reach him or arrange a phone call.", /\b(?:interview (?:availability|hours|schedule)|schedule (?:an interview|a call)|phone (?:number|call)|best (?:time|way) to (?:contact|reach)|(?:can i|should i) (?:call|contact|reach)|contact hours|recruiter call)\b/],
+    ["Interview availability", `Robert is available Monday through Friday, 9:00 a.m. to 6:00 p.m. Eastern Time. Email ${contactEmail} to reach him or arrange a phone call.`, /\b(?:interview (?:availability|hours|schedule)|schedule (?:an interview|a call)|phone (?:number|call)|best (?:time|way) to (?:contact|reach)|(?:can i|should i) (?:call|contact|reach)|contact hours|recruiter call)\b/],
   ];
   const transitions = [
     ["Turing", /\bturing\b/, "Robert’s two-year remote contract at Turing wrapped up after the team delivered the core AI evaluation milestones. He’s now looking for his next senior backend or AI engineering role, with a preference for technical leadership."],
@@ -60,5 +61,5 @@
       ...transitions.map(([company, , reply]) => `Why Robert left ${company}: ${reply}`)].join("\n");
   }
 
-  globalThis.hiring = { location, answer, reference };
+  globalThis.hiring = { location, contactEmail, answer, reference };
 })();
