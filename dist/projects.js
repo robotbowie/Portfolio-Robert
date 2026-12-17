@@ -7,7 +7,7 @@ globalThis.portfolio = {
       "dates": "09/2024 – 08/2025",
       "team": "8",
       "summary": "I built isolated Python and Java test environments to measure how reliably a model could generate code and call tools.",
-      "skills": "Python, FastAPI, Django, Java, Spring Boot, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git",
+      "skills": "Python, FastAPI, Django, Java, Spring Boot, C#, .NET, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git",
       "highlights": [
         "Architected and maintained asynchronous REST microservices using FastAPI and Django, integrating with existing enterprise Java (Spring Boot) backend services to orchestrate multi-step LLM inference and tool-calling requests.",
         "Built isolated Pytest and JUnit sandbox execution harnesses with schema validation checks to benchmark model-generated Python and Java code, improving automated pass-rate accuracy by 35%.",
@@ -58,9 +58,15 @@ globalThis.portfolio = {
             ]
           },
           {
+            "heading": "How I used C# and .NET",
+            "paragraphs": [
+              "I used C# with .NET as part of the platform’s multi-language code evaluation work. Python services built with FastAPI and Django routed evaluation jobs, while Pytest and JUnit ran the Python and Java tests. The platform also checked multi-step tool calls and validated structured JSON outputs."
+            ]
+          },
+          {
             "heading": "Technical skills",
             "paragraphs": [
-              "Python, FastAPI, Django, Java, Spring Boot, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git"
+              "Python, FastAPI, Django, Java, Spring Boot, C#, .NET, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git"
             ]
           }
         ]

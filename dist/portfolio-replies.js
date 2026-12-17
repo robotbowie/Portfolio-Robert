@@ -15,8 +15,9 @@
   const followUp = /\b(it|that|this|there|he|his|they|them|the (?:project|app|system|client|stack|team|results?|challenge|process|goal|outcome))\b|\b(?:development process|hardest part|biggest challenge|(?:full|complete) (?:explanation|writeup|write up|details)|any results|what changed)\b/;
   const startup = /\b(?:startups?|early stage (?:company|companies|business|ventures?|teams?)|venture backed (?:company|companies|business|ventures?|teams?))\b/;
   const careerLink = { href: "#experience", label: "View career timeline" };
+  const dotNetSkill = /(?:^| )(?:c#|c sharp|dot ?net)(?= |$)/;
   const experienceTopics = [
-    [/(?:^| )(?:c#|c sharp|dot ?net)(?= |$)/, "Robert lists C# and .NET in his backend tech stack.", "#stack", "See the Tech Stack"],
+    [dotNetSkill, "Robert lists C# and .NET in his backend tech stack.", "#stack", "See the Tech Stack"],
     [/\b(?:testing|pytest|junit|jest|playwright|tdd|test driven development|code review)\b/, "Robert lists Pytest, JUnit, Jest, and Playwright. His engineering practice includes test-driven development and code reviews.", "#stack", "See testing and quality skills"],
     [/\b(?:oauth|jwt|event driven architecture|api security)\b/, "Robert’s architecture experience includes microservices, distributed systems, and event-driven architecture. His API security stack includes OAuth 2.0 and JWT.", "#stack", "See architecture and security skills"],
     [/\b(?:enterprise|large companies|big companies|corporate clients)\b/, "At Turing, Robert built evaluation and document retrieval systems for enterprise clients. Earlier at TDK Technologies, he built Java services that connected an industrial storefront with inventory and order systems.", "#case-studies", "Browse case studies"],
@@ -179,7 +180,8 @@
 
   function findProjects(messages, question = questionFrom(messages.at(-1).content)) {
     const current = matchingProjects(question);
-    if (current.length || !(followUp.test(question) || casualFollowUp.test(question))) return current;
+    const asksAboutDotNet = dotNetSkill.test(question) && /^(?:and|what about|how about)\b/.test(question);
+    if (current.length || !(followUp.test(question) || casualFollowUp.test(question) || asksAboutDotNet)) return current;
     for (let index = messages.length - 3; index >= 0; index -= 2) {
       const previous = questionFrom(messages[index].content);
       const matches = matchingProjects(previous);
@@ -271,6 +273,10 @@
       const processTarget = question.replace(normalizedTitle, "it");
       const asksProcess = /\b(?:development process|development steps|walk (?:me|us) through|how (?:was|were) .+ (?:built|developed|made))\b/.test(question) ||
         /^how did (?:robert|he|you|they|the team) (?:develop|build) (?:it|that)$/.test(processTarget);
+      if (dotNetSkill.test(question)) {
+        const dotNetSection = project.writeup.sections.find(section => section.heading === "How I used C# and .NET");
+        if (dotNetSection) return { reply: "Here’s how Robert described his .NET work:\n\n" + dotNetSection.paragraphs.join("\n"), link };
+      }
       if (asksProcess || casualFollowUp.test(question)) return { reply: projectWriteup(project), link };
       if (/\b(?:hardest|biggest) (?:part|problem|challenge)\b|\b(?:technical challenge|what was the challenge|obstacles)\b/.test(question)) {
         return { reply: `Here’s how Robert described the challenge and the solution:\n\n${project.writeup.sections[1].paragraphs.join("\n")}`, link };

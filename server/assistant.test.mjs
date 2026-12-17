@@ -81,3 +81,14 @@ test("the API can answer the reported startup question without a model", async (
   assert.equal(response.status, 200);
   assert.match((await response.json()).reply, /Factom/);
 });
+
+test("explains C# and .NET in the enterprise code evaluation case study", () => {
+  const overview = answer(turns("Tell me about Enterprise code evaluation."));
+  assert.match(overview.reply, /How I used C# and \.NET/);
+  assert.match(overview.reply, /Technical skills\n[^\n]*C#, \.NET/);
+  const direct = answer(turns("How did Robert use .NET in code evaluation?"));
+  assert.match(direct.reply, /C# with \.NET.*Pytest and JUnit/);
+  assert.equal(direct.link.href, "#project-1");
+  const followUp = answer(turns("Tell me about Enterprise code evaluation.", overview.reply, "What about C#?"));
+  assert.deepEqual(followUp, direct);
+});
