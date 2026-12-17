@@ -16,6 +16,7 @@
   const startup = /\b(?:startups?|early stage (?:company|companies|business|ventures?|teams?)|venture backed (?:company|companies|business|ventures?|teams?))\b/;
   const careerLink = { href: "#experience", label: "View career timeline" };
   const experienceTopics = [
+    [/(?:^| )(?:c#|c sharp|dot ?net)(?= |$)/, "Robert lists C# and .NET in his backend tech stack.", "#stack", "See the Tech Stack"],
     [/\b(?:testing|pytest|junit|jest|playwright|tdd|test driven development|code review)\b/, "Robert lists Pytest, JUnit, Jest, and Playwright. His engineering practice includes test-driven development and code reviews.", "#stack", "See testing and quality skills"],
     [/\b(?:oauth|jwt|event driven architecture|api security)\b/, "Robert’s architecture experience includes microservices, distributed systems, and event-driven architecture. His API security stack includes OAuth 2.0 and JWT.", "#stack", "See architecture and security skills"],
     [/\b(?:enterprise|large companies|big companies|corporate clients)\b/, "At Turing, Robert built evaluation and document retrieval systems for enterprise clients. Earlier at TDK Technologies, he built Java services that connected an industrial storefront with inventory and order systems.", "#case-studies", "Browse case studies"],
@@ -74,7 +75,7 @@
     const latest = withoutLeadIn(text);
     const intro = latest.match(/^([^.!?\n]+)[.!]\s+(.+)$/s);
     const request = intro && statedName(intro[1]) ? withoutLeadIn(intro[2]) : latest;
-    return ownerQuestion(request).replace(politeRequest, "").replace(/\bstart ups?\b/g, "startup").replace(/\bexperence\b/g, "experience");
+    return ownerQuestion(request.replace(/(?<![\p{L}\p{N}])\.net\b/giu, "dotnet")).replace(politeRequest, "").replace(/\bstart ups?\b/g, "startup").replace(/\bexperence\b/g, "experience");
   }
 
   function asksForProfile(question) {
@@ -340,7 +341,7 @@
     }
     if (!current.length && asksAboutWork &&
         /\b(?:(?:roberts|his) (?:(?:technical )?skills|tech stack)|(?:languages|technologies|frameworks) does (?:robert|he) use|(?:technical )?skills does (?:robert|he) have|what does (?:robert|he) work with)\b/.test(question)) {
-      return { reply: "Robert specializes in Python, TypeScript, and Java. He builds backend services with FastAPI, Django, Spring Boot, and NestJS, and works with React and Next.js on the frontend. His AI stack includes RAG, hybrid search, function calling, structured outputs, and LLM evaluation.", link: { href: "#stack", label: "See the Tech Stack" } };
+      return { reply: "Robert specializes in Python, TypeScript, and Java. His tech stack also includes C# and .NET. He builds backend services with FastAPI, Django, Spring Boot, and NestJS, and works with React and Next.js on the frontend. His AI stack includes RAG, hybrid search, function calling, structured outputs, and LLM evaluation.", link: { href: "#stack", label: "See the Tech Stack" } };
     }
     if (!project && asksAboutWork && /\b(?:what|which|see|show|examples|overview|interested|looking|curious)\b/.test(question) && /\b(?:projects|case studies)\b/.test(question)) {
       return { reply: "If you’re interested in AI, start with Robert’s code evaluation or knowledge retrieval projects. For backend engineering, look at his financial microservices work. SaveIT is a good example of how he combined AI document extraction with a full-stack product.", link: { href: "#case-studies", label: "Browse case studies" } };
