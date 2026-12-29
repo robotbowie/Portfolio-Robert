@@ -7,7 +7,7 @@ globalThis.portfolio = {
       "dates": "09/2024 – 08/2025",
       "team": "8",
       "summary": "I built isolated Python and Java test environments to measure how reliably a model could generate code and call tools.",
-      "skills": "Python, FastAPI, Django, Java, Spring Boot, C#, .NET, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git",
+      "skills": "Python, FastAPI, Django, Java, Spring Boot, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git",
       "highlights": [
         "Architected and maintained asynchronous REST microservices using FastAPI and Django, integrating with existing enterprise Java (Spring Boot) backend services to orchestrate multi-step LLM inference and tool-calling requests.",
         "Built isolated Pytest and JUnit sandbox execution harnesses with schema validation checks to benchmark model-generated Python and Java code, improving automated pass-rate accuracy by 35%.",
@@ -58,15 +58,9 @@ globalThis.portfolio = {
             ]
           },
           {
-            "heading": "How I used C# and .NET",
-            "paragraphs": [
-              "I used C# with .NET as part of the platform’s multi-language code evaluation work. Python services built with FastAPI and Django routed evaluation jobs, while Pytest and JUnit ran the Python and Java tests. The platform also checked multi-step tool calls and validated structured JSON outputs."
-            ]
-          },
-          {
             "heading": "Technical skills",
             "paragraphs": [
-              "Python, FastAPI, Django, Java, Spring Boot, C#, .NET, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git"
+              "Python, FastAPI, Django, Java, Spring Boot, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git"
             ]
           }
         ]
@@ -400,7 +394,7 @@ globalThis.portfolio = {
       "title": "Triad Technologies",
       "kind": "Industrial commerce",
       "company": "TDK Technologies",
-      "dates": "04/2020 – 07/2021",
+      "dates": "04/2020 – 12/2020",
       "team": "6",
       "summary": "I modernized inventory and order lookup for industrial buyers and reduced peak API latency by 45%.",
       "skills": "Java, Spring Boot, Spring Data JPA, PostgreSQL, Redis, RabbitMQ, OAuth 2.0, JWT, Docker, AWS (ECS, RDS, SQS, API Gateway), JUnit, Git",
@@ -420,14 +414,14 @@ globalThis.portfolio = {
         ],
         "ownership": "Robert owned Java ordering services, ERP messaging, and client team enablement.",
         "outcome": "Peak API response latency on catalog and order lookup fell by 45%.",
-        "months": 16,
+        "months": 8,
         "team": "four backend developers, a frontend developer, and a scrum master and tech lead"
       },
       "writeup": {
         "title": "Triad Technologies — B2B Industrial Ordering & Account Management Backend",
         "metadata": [
-          "Backend Developer • Contract | 04/2020 – 07/2021",
-          "Duration: 16 Months | Team size: 6 (4 Backend Developers, 1 Frontend Developer, 1 Scrum Master/Tech Lead)",
+          "Backend Developer • Contract | 04/2020 – 12/2020",
+          "Duration: 8 Months | Team size: 6 (4 Backend Developers, 1 Frontend Developer, 1 Scrum Master/Tech Lead)",
           "Website / app: triadtechnologies.com"
         ],
         "sections": [
@@ -651,6 +645,69 @@ globalThis.portfolio = {
             "heading": "Technical skills",
             "paragraphs": [
               "JavaScript, TypeScript, React, Angular, SQL Server, MySQL, REST APIs, HTML5, CSS3, Git"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Clinical Care & Provider Interoperability Portal",
+      "kind": "Healthcare interoperability",
+      "company": "Confidential healthcare client",
+      "dates": "01/2021 – 07/2021",
+      "team": "4",
+      "summary": "I built a prototype that brought records from simulated EHR systems into one clinician dashboard using HL7 FHIR R4.",
+      "skills": "Java, Spring Boot, Spring Security, HAPI FHIR, HL7 FHIR (R4), PostgreSQL (JSONB), REST APIs, OAuth 2.0 / SMART on FHIR, Angular, TypeScript, Docker, AWS (ECS, RDS), JUnit, Git",
+      "highlights": [
+        "Built a Spring Boot service that validated and normalized FHIR R4 bundles with HAPI FHIR and stored them in PostgreSQL using JSONB.",
+        "Implemented scope-based access with OAuth 2.0 and SMART on FHIR, and logged access for auditing.",
+        "Built an Angular and TypeScript dashboard so clinicians could review care plans, medications, and encounter histories in one place."
+      ],
+      "development": {
+        "goal": "Built a full-stack clinical care-coordination and EHR interoperability prototype designed to unify patient demographics, care plans, medications, and encounter histories across simulated healthcare systems using HL7 FHIR R4 REST APIs.",
+        "challenge": "Patient information was split across simulated EHR systems. The dashboard needed a consistent view of each chart while respecting access scopes.",
+        "approach": [
+          "Built a Spring Boot service that validated and normalized FHIR R4 bundles with HAPI FHIR and stored them in PostgreSQL using JSONB.",
+          "Implemented scope-based access with OAuth 2.0 and SMART on FHIR, and logged access for auditing.",
+          "Built an Angular and TypeScript dashboard so clinicians could review care plans, medications, and encounter histories in one place."
+        ],
+        "ownership": "Backend Developer (Primary Focus: Java & HL7 FHIR) — Architected and built the core Java (Spring Boot) integration backend using HAPI FHIR R4 to ingest, validate, and normalize clinical FHIR bundles into PostgreSQL. Implemented OAuth 2.0 / SMART on FHIR scope-based security and audit logging, and built the companion Angular and TypeScript clinician dashboard to eliminate manual cross-portal chart lookups.",
+        "outcome": "The prototype brought demographics, care plans, medications, and encounter histories into a single clinician dashboard.",
+        "months": 7
+      },
+      "writeup": {
+        "title": "Clinical Care & Provider Interoperability Portal",
+        "metadata": [
+          "Backend Developer • Contract | 01/2021 – 07/2021",
+          "Duration: 7 Months | Team size: 4",
+          "Website: NDA"
+        ],
+        "sections": [
+          {
+            "heading": "The Story & Business Goal",
+            "paragraphs": [
+              "Built a full-stack clinical care-coordination and EHR interoperability prototype designed to unify patient demographics, care plans, medications, and encounter histories across simulated healthcare systems using HL7 FHIR R4 REST APIs."
+            ]
+          },
+          {
+            "heading": "The Hardest Technical Problem & How We Solved It",
+            "paragraphs": [
+              "Patient information was split across simulated EHR systems. The dashboard needed a consistent view of each chart while respecting access scopes.",
+              "Built a Spring Boot service that validated and normalized FHIR R4 bundles with HAPI FHIR and stored them in PostgreSQL using JSONB.",
+              "Implemented scope-based access with OAuth 2.0 and SMART on FHIR, and logged access for auditing.",
+              "Built an Angular and TypeScript dashboard so clinicians could review care plans, medications, and encounter histories in one place."
+            ]
+          },
+          {
+            "heading": "My Specific Role & Ownership",
+            "paragraphs": [
+              "Backend Developer (Primary Focus: Java & HL7 FHIR) — Architected and built the core Java (Spring Boot) integration backend using HAPI FHIR R4 to ingest, validate, and normalize clinical FHIR bundles into PostgreSQL. Implemented OAuth 2.0 / SMART on FHIR scope-based security and audit logging, and built the companion Angular and TypeScript clinician dashboard to eliminate manual cross-portal chart lookups."
+            ]
+          },
+          {
+            "heading": "Technical skills",
+            "paragraphs": [
+              "Java, Spring Boot, Spring Security, HAPI FHIR, HL7 FHIR (R4), PostgreSQL (JSONB), REST APIs, OAuth 2.0 / SMART on FHIR, Angular, TypeScript, Docker, AWS (ECS, RDS), JUnit, Git"
             ]
           }
         ]

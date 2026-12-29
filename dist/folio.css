@@ -378,7 +378,9 @@
 .folio .nda-copy h2 { font: 650 clamp(28px,6vw,40px)/1.04 Geist,"Segoe UI",sans-serif; letter-spacing: -.055em; }
 .nda-copy p:last-child { margin: 12px 0 0; color: #d1dff5; font-size: 15px; }
 @media(min-width: 1021px) {
-  .cases:not(:has(.project-card[hidden])) > .project-card:nth-child(-n+2) { grid-column: span 2; }
+  .cases:not(:has(.project-card[hidden])) { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .cases:not(:has(.project-card[hidden])) > .project-card { grid-column: span 2; }
+  .cases:not(:has(.project-card[hidden])) > .project-card:nth-child(-n+2) { grid-column: span 3; }
   .cases:not(:has(.project-card[hidden])) > .project-card:nth-child(-n+2) .case-cover { aspect-ratio: 2.85; }
   .cases:not(:has(.project-card[hidden])) > .project-card:nth-child(-n+2) :is(.case-name,.case-overview) { min-height: 0; }
 }

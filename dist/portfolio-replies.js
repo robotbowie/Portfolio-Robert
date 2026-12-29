@@ -12,12 +12,10 @@
   const politeRequest = /^(?:(?:can|could|would) you (?:please )?|please )(?=(?:tell|explain|describe|show|introduce)\b)/;
   const ownerOverview = /^(?:robert(?: jackson)?|(?:tell me (?:a (?:bit|little) )?about|what can you tell me about|what do you know about|about|introduce|who(?:s| is)) robert(?: (?:here|on (?:the|this) (?:site|portfolio)|and his work))?|tell me who robert is|what (?:kind of work )?does robert do(?: for (?:work|a living))?|whose portfolio is this|whos behind this (?:site|portfolio))(?: please)?$/;
   const casualFollowUp = /^(?:(?:can|could) you )?(?:tell me more|go into more detail|keep going)(?: please)?$/;
-  const followUp = /\b(it|that|this|there|he|his|they|them|the (?:project|app|system|client|stack|team|results?|challenge|process|goal|outcome))\b|\b(?:development process|hardest part|biggest challenge|(?:full|complete) (?:explanation|writeup|write up|details)|any results|what changed)\b/;
+  const followUp = /\b(it|that|this|there|he|his|they|them|the (?:project|app|system|client|stack|team|results?|challenge|process|goal|outcome))\b|\b(?:security|authorization|audit|team size|how many people|how long|tech stack|who was the client|development process|hardest part|biggest challenge|(?:full|complete) (?:explanation|writeup|write up|details)|any results|what changed)\b/;
   const startup = /\b(?:startups?|early stage (?:company|companies|business|ventures?|teams?)|venture backed (?:company|companies|business|ventures?|teams?))\b/;
   const careerLink = { href: "#experience", label: "View career timeline" };
-  const dotNetSkill = /(?:^| )(?:c#|c sharp|dot ?net)(?= |$)/;
   const experienceTopics = [
-    [dotNetSkill, "Robert lists C# and .NET in his backend tech stack.", "#stack", "See the Tech Stack"],
     [/\b(?:testing|pytest|junit|jest|playwright|tdd|test driven development|code review)\b/, "Robert lists Pytest, JUnit, Jest, and Playwright. His engineering practice includes test-driven development and code reviews.", "#stack", "See testing and quality skills"],
     [/\b(?:oauth|jwt|event driven architecture|api security)\b/, "Robert’s architecture experience includes microservices, distributed systems, and event-driven architecture. His API security stack includes OAuth 2.0 and JWT.", "#stack", "See architecture and security skills"],
     [/\b(?:enterprise|large companies|big companies|corporate clients)\b/, "At Turing, Robert built evaluation and document retrieval systems for enterprise clients. Earlier at TDK Technologies, he built Java services that connected an industrial storefront with inventory and order systems.", "#case-studies", "Browse case studies"],
@@ -41,6 +39,7 @@
     [/\b(factom harmony|document provenance|mortgage (?:documents|systems)|blockchain proof)\b/, "Robert connected mortgage and document systems to Factom’s blockchain proof services. That gave lenders a way to verify document integrity during audits using cryptographic hashes and Merkle proofs."],
     [/\b(hatchways|coworking|room booking|cafe ordering)\b/, "Robert brought membership, meeting-room reservations, café ordering, and billing into one account for Hatchways. He also cut load times in half by improving mobile data fetching and SQL Server queries."],
     [/\b(docket navigator|patent litigation|legal research|court order datasets)\b/, "Robert built search and analytics tools that let attorneys compare patent litigation rulings across dozens of fields. He also tuned SQL queries and API endpoints for large court-order datasets."],
+    [/\b(health ?care|clinical (?:care|portal|dashboard)|clinician dashboard|ehr|hl7|fhir|provider interoperability|care coordination|patient charts?)\b/, "Robert built a healthcare prototype that combined records from simulated EHR systems. He used Java and HAPI FHIR R4 to validate the records and Angular to show clinicians one chart across systems."],
   ];
   const definitions = new Map([
     ["redis", "Redis is an in-memory data store often used for caching. For example, an app can serve frequently requested data from Redis and save a trip to its main database."],
@@ -180,8 +179,7 @@
 
   function findProjects(messages, question = questionFrom(messages.at(-1).content)) {
     const current = matchingProjects(question);
-    const asksAboutDotNet = dotNetSkill.test(question) && /^(?:and|what about|how about)\b/.test(question);
-    if (current.length || !(followUp.test(question) || casualFollowUp.test(question) || asksAboutDotNet)) return current;
+    if (current.length || !(followUp.test(question) || casualFollowUp.test(question))) return current;
     for (let index = messages.length - 3; index >= 0; index -= 2) {
       const previous = questionFrom(messages[index].content);
       const matches = matchingProjects(previous);
@@ -258,7 +256,7 @@
         (asksAboutWork || /^(?:linkedin|github|linkedin profile|github profile)$/.test(question))) {
       return { reply: "You’ll find Robert’s LinkedIn and GitHub profiles in the Contact section. His GitHub username is robotbowie.", link: { href: "#contact", label: "See professional profiles" } };
     }
-    if (/\b(clients?|customers?)\b/.test(question) && /\b(turing|nda|confidential)\b/.test(question) &&
+    if (project?.company !== "Confidential healthcare client" && /\b(clients?|customers?)\b/.test(question) && /\b(turing|nda|confidential)\b/.test(question) &&
         /\b(who|which|identit\w*|names?)\b/.test(question)) {
       return { reply: "Robert’s three Turing projects are under NDA, so the client names and private application links aren’t listed. You can still explore what he built in each case study.", link: { href: "#case-studies", label: "Browse case studies" } };
     }
@@ -273,9 +271,10 @@
       const processTarget = question.replace(normalizedTitle, "it");
       const asksProcess = /\b(?:development process|development steps|walk (?:me|us) through|how (?:was|were) .+ (?:built|developed|made))\b/.test(question) ||
         /^how did (?:robert|he|you|they|the team) (?:develop|build) (?:it|that)$/.test(processTarget);
-      if (dotNetSkill.test(question)) {
-        const dotNetSection = project.writeup.sections.find(section => section.heading === "How I used C# and .NET");
-        if (dotNetSection) return { reply: "Here’s how Robert described his .NET work:\n\n" + dotNetSection.paragraphs.join("\n"), link };
+      if (company === "Confidential healthcare client") {
+        if (/\b(client|website|link|url|nda|live site)\b/.test(question)) return { reply: "The healthcare portal is under NDA, so Robert keeps the client name and site private. I can walk you through the prototype instead.", link };
+        if (/\b(hipaa|production|real patients|deployed|real data)\b/.test(question)) return { reply: "Robert used simulated healthcare systems for this prototype. The case study doesn’t document production use or HIPAA certification.", link };
+        if (/\b(security|authorization|audit|oauth|smart on fhir)\b/.test(question)) return { reply: project.highlights[1], link };
       }
       if (asksProcess || casualFollowUp.test(question)) return { reply: projectWriteup(project), link };
       if (/\b(?:hardest|biggest) (?:part|problem|challenge)\b|\b(?:technical challenge|what was the challenge|obstacles)\b/.test(question)) {
@@ -305,9 +304,10 @@
         return { reply: `The project ran for ${development.months} months (${dates.replace(" – ", " to ")}).`, link };
       }
       if (/^(when|what (?:were the dates|year|month|dates))\b/.test(question)) {
-        return { reply: `Robert worked on ${title} from ${dates.replace(" – ", " to ")} while at ${company}.`, link };
+        return { reply: `Robert worked on ${title} from ${dates.replace(" – ", " to ")} ${company === "Confidential healthcare client" ? "on contract" : `while at ${company}`}.`, link };
       }
       if (/\b(team size|how big was the team|how many (?:people|engineers)|who did he work with|who was on the team|team composition)\b/.test(question)) {
+        if (!development.team) return { reply: `Robert was the backend developer on a ${team}-person team. The case study doesn’t list the other roles.`, link };
         return { reply: `Robert worked on ${title} at ${company} as part of a ${team}-person team. The team included ${development.team}.`, link };
       }
       if (/\b(tech stack|technologies|tools|frameworks|what (?:tech|stack)|what did (?:he|they|robert) use)\b/.test(question)) {
@@ -316,6 +316,7 @@
       if (title === "Cortex" && /\bdeltek\b/.test(question) && /\b(cortex|robert|he|it|that)\b/.test(question)) {
         return { reply: "Deltek provided the accounting integration for Cortex. Robert built the APIs that kept its financial and staffing views in sync, alongside tools for resource forecasting and project profitability.", link };
       }
+      if (company === "Confidential healthcare client" && !/full|complete|details/.test(question) && normalizedTitle !== question) return { reply: projectDetails[index][1], link };
       const shortTopic = question.replace(/^(tell me (?:more )?about|what is|describe|explain) /, "");
       const asksFullOverview = normalizedTitle === shortTopic || /\b(?:full (?:explanation|writeup|write up|details)|complete (?:explanation|writeup|write up|details))\b/.test(question);
       if (asksFullOverview) return { reply: projectWriteup(project), link };
@@ -347,7 +348,7 @@
     }
     if (!current.length && asksAboutWork &&
         /\b(?:(?:roberts|his) (?:(?:technical )?skills|tech stack)|(?:languages|technologies|frameworks) does (?:robert|he) use|(?:technical )?skills does (?:robert|he) have|what does (?:robert|he) work with)\b/.test(question)) {
-      return { reply: "Robert specializes in Python, TypeScript, and Java. His tech stack also includes C# and .NET. He builds backend services with FastAPI, Django, Spring Boot, and NestJS, and works with React and Next.js on the frontend. His AI stack includes RAG, hybrid search, function calling, structured outputs, and LLM evaluation.", link: { href: "#stack", label: "See the Tech Stack" } };
+      return { reply: "Robert specializes in Python, TypeScript, and Java. He builds backend services with FastAPI, Django, Spring Boot, and NestJS, and works with React and Next.js on the frontend. His AI stack includes RAG, hybrid search, function calling, structured outputs, and LLM evaluation.", link: { href: "#stack", label: "See the Tech Stack" } };
     }
     if (!project && asksAboutWork && /\b(?:what|which|see|show|examples|overview|interested|looking|curious)\b/.test(question) && /\b(?:projects|case studies)\b/.test(question)) {
       return { reply: "If you’re interested in AI, start with Robert’s code evaluation or knowledge retrieval projects. For backend engineering, look at his financial microservices work. SaveIT is a good example of how he combined AI document extraction with a full-stack product.", link: { href: "#case-studies", label: "Browse case studies" } };
@@ -367,9 +368,9 @@
       ? `\nHiring details:\n${globalThis.hiring.reference()}` : "";
     return `${ownerIntro} Based in ${location}. ${education} Contact email: ${contactEmail}.
 Career history (company, role, dates, location, contribution):\n${roles.map(role => role.join(" | ")).join("\n")}
-Project index (the three Turing clients and apps are private under NDA):\n${catalog}
+Project index (the three Turing projects and the clinical prototype are under NDA. The clinical prototype used simulated systems):\n${catalog}
 ${selected.slice(0, 2).map(({ title, dates, team, skills, development }) =>
-  [title, dates, `${development.months} months`, `Team of ${team}: ${development.team}`, skills, development.goal, development.challenge, ...development.approach, development.ownership, development.outcome].join(" | ")).join("\n")}${hiringReference}`;
+  [title, dates, `${development.months} months`, development.team ? `Team of ${team}: ${development.team}` : `Team of ${team}`, skills, development.goal, development.challenge, ...development.approach, development.ownership, development.outcome].join(" | ")).join("\n")}${hiringReference}`;
   }
 
   function offlineReply(messages) {

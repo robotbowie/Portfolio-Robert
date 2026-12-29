@@ -82,7 +82,7 @@
     <button type="button" data-project-filter="backend" aria-pressed="false">Backend &amp; cloud</button>
     <button type="button" data-project-filter="product" aria-pressed="false">Web &amp; product</button>
   </div>
-  <span id="archive-count" role="status">10 projects</span>
+  <span id="archive-count" role="status">11 projects</span>
 </div>
 <div class="cases"><article class="project-card" data-project-group="ai">
 <details class="case" id="project-1">
@@ -95,7 +95,7 @@
       <span class="case-footer"><time class="case-date">09/2024 – 08/2025</time><span class="case-toggle" aria-hidden="true"></span></span>
     </span>
   </summary>
-  <div class="case-body"><div><p class="case-meta">Turing · Team of 8</p><strong class="impact">35% improvement in automated pass-rate accuracy</strong><ul><li>Architected and maintained asynchronous REST microservices using FastAPI and Django, integrating with existing enterprise Java (Spring Boot) backend services to orchestrate multi-step LLM inference and tool-calling requests.</li><li>Built isolated Pytest and JUnit sandbox execution harnesses with schema validation checks to benchmark model-generated Python and Java code, improving automated pass-rate accuracy by 35%.</li><li>Tuned PostgreSQL indexing and distributed Redis/Celery worker queues to process high-volume evaluation batches, cutting background job latency by 40%.</li><li>Standardized peer code reviews, automated test coverage, and containerized AWS/Docker deployments across a distributed remote engineering team.</li></ul><h3>How I used C# and .NET</h3><p>I used C# with .NET as part of the platform’s multi-language code evaluation work. Python services built with FastAPI and Django routed evaluation jobs, while Pytest and JUnit ran the Python and Java tests. The platform also checked multi-step tool calls and validated structured JSON outputs.</p><p class="tech">Python, FastAPI, Django, Java, Spring Boot, C#, .NET, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git</p></div></div>
+  <div class="case-body"><div><p class="case-meta">Turing · Team of 8</p><strong class="impact">35% improvement in automated pass-rate accuracy</strong><ul><li>Architected and maintained asynchronous REST microservices using FastAPI and Django, integrating with existing enterprise Java (Spring Boot) backend services to orchestrate multi-step LLM inference and tool-calling requests.</li><li>Built isolated Pytest and JUnit sandbox execution harnesses with schema validation checks to benchmark model-generated Python and Java code, improving automated pass-rate accuracy by 35%.</li><li>Tuned PostgreSQL indexing and distributed Redis/Celery worker queues to process high-volume evaluation batches, cutting background job latency by 40%.</li><li>Standardized peer code reviews, automated test coverage, and containerized AWS/Docker deployments across a distributed remote engineering team.</li></ul><p class="tech">Python, FastAPI, Django, Java, Spring Boot, PostgreSQL, Redis, Celery, LLMs, Function Calling, Pytest, JUnit, Docker, AWS (EC2, S3, RDS, Lambda), Git</p></div></div>
 </details>
   <div class="case-links">
     <button class="case-action case-nda" type="button" data-nda aria-haspopup="dialog" aria-controls="nda-dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3a6 6 0 0 0-5.7 7.9L3 17.2V21h3.8l1.7-1.7V17h2.3l2.3-2.3A6 6 0 1 0 15 3Z"/><circle cx="16.5" cy="7.5" r="1"/></svg>NDA protected</button>
@@ -198,13 +198,30 @@
       <span class="category">Industrial commerce</span>
       <span class="case-name">Triad Technologies</span>
       <span class="case-overview">Modernized inventory and order APIs, cutting peak latency by 45%.</span>
-      <span class="case-footer"><time class="case-date">04/2020 – 07/2021</time><span class="case-toggle" aria-hidden="true"></span></span>
+      <span class="case-footer"><time class="case-date">04/2020 – 12/2020</time><span class="case-toggle" aria-hidden="true"></span></span>
     </span>
   </summary>
   <div class="case-body"><div><p class="case-meta">TDK Technologies · Team of 6</p><ul><li>Designed and built versioned REST microservices in Java (Spring Boot) backed by PostgreSQL and a Redis caching layer to expose real-time product availability, pricing, and B2B order status.</li><li>Added asynchronous event-driven messaging with RabbitMQ and AWS SQS alongside OAuth 2.0 / JWT authentication to synchronize ERP inventory feeds and handle peak customer traffic reliably.</li><li>Tuned composite SQL indexes and query execution plans, cutting peak API response latency by 45% across high-volume catalog and order-lookup endpoints.</li><li>Automated container builds and AWS deployments while mentoring internal client developers on test-driven development (TDD) and JUnit test coverage before transitioning ownership to the internal team.</li></ul><p class="tech">Java, Spring Boot, Spring Data JPA, PostgreSQL, Redis, RabbitMQ, OAuth 2.0, JWT, Docker, AWS (ECS, RDS, SQS, API Gateway), JUnit, Git</p></div></div>
 </details>
   <div class="case-links">
     <a class="case-action case-site" href="https://www.triadtechnologies.com/" target="_blank" rel="noopener noreferrer">Triad storefront <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</article>
+<article class="project-card" data-project-group="backend">
+<details class="case" id="project-11">
+  <summary>
+    <span class="case-media"><img class="case-cover" src="project-clinical-care.webp" alt="Concept image of a clinician reviewing a digital dashboard" loading="lazy" width="1100" height="619"></span>
+    <span class="case-copy">
+      <span class="category">Healthcare interoperability</span>
+      <span class="case-name">Clinical Care & Provider Interoperability Portal</span>
+      <span class="case-overview">Unified simulated patient charts in a FHIR R4 prototype.</span>
+      <span class="case-footer"><time class="case-date">01/2021 – 07/2021</time><span class="case-toggle" aria-hidden="true"></span></span>
+    </span>
+  </summary>
+  <div class="case-body"><div><p class="case-meta">Contract · Team of 4 · Concept image</p><ul><li>Built a Spring Boot service that validated and normalized FHIR R4 bundles with HAPI FHIR and stored them in PostgreSQL using JSONB.</li><li>Implemented scope-based access with OAuth 2.0 and SMART on FHIR, and logged access for auditing.</li><li>Built an Angular and TypeScript dashboard so clinicians could review care plans, medications, and encounter histories in one place.</li></ul><p class="tech">Java, Spring Boot, Spring Security, HAPI FHIR, HL7 FHIR (R4), PostgreSQL (JSONB), REST APIs, OAuth 2.0 / SMART on FHIR, Angular, TypeScript, Docker, AWS (ECS, RDS), JUnit, Git</p></div></div>
+</details>
+  <div class="case-links">
+    <button class="case-action case-nda" type="button" data-nda aria-haspopup="dialog" aria-controls="nda-dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3a6 6 0 0 0-5.7 7.9L3 17.2V21h3.8l1.7-1.7V17h2.3l2.3-2.3A6 6 0 1 0 15 3Z"/><circle cx="16.5" cy="7.5" r="1"/></svg>NDA protected</button>
   </div>
 </article>
 <article class="project-card" data-project-group="backend">
@@ -271,7 +288,6 @@
         <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/python.svg" alt="" width="22" height="22" loading="lazy"></span><span>Python</span></li>
         <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/typescript.svg" alt="" width="22" height="22" loading="lazy"></span><span>TypeScript</span></li>
         <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/java.svg" alt="" width="22" height="22" loading="lazy"></span><span>Java</span></li>
-        <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/csharp.svg" alt="" width="22" height="22" loading="lazy"></span><span>C#</span></li>
         <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/javascript.svg" alt="" width="22" height="22" loading="lazy"></span><span>JavaScript</span></li>
         <li><span class="skill-icon"><svg aria-hidden="true" focusable="false" width="22" height="22"><use href="skill-symbols.svg#database"></use></svg></span><span>SQL</span></li>
         <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/fastapi.svg" alt="" width="22" height="22" loading="lazy"></span><span>FastAPI</span></li>
@@ -281,7 +297,6 @@
         <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/spring.svg" alt="" width="22" height="22" loading="lazy"></span><span>Spring Data JPA</span></li>
         <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/nodejs.svg" alt="" width="22" height="22" loading="lazy"></span><span>Node.js</span></li>
         <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/nestjs.svg" alt="" width="22" height="22" loading="lazy"></span><span>NestJS</span></li>
-        <li><span class="skill-icon skill-icon-brand"><img src="skill-icons/dotnetcore.svg" alt="" width="22" height="22" loading="lazy"></span><span>.NET</span></li>
         <li><span class="skill-icon"><svg aria-hidden="true" focusable="false" width="22" height="22"><use href="skill-symbols.svg#nodes"></use></svg></span><span>REST APIs</span></li>
         <li><span class="skill-icon"><svg aria-hidden="true" focusable="false" width="22" height="22"><use href="skill-symbols.svg#code"></use></svg></span><span>JSON-RPC</span></li>
       </ul>

@@ -32,9 +32,7 @@ const questions = [
   ["What did Robert do at Turing?", /OpenTelemetry tracing/],
   ["How do I email Robert?", /jacksonbowie1993@gmail\.com/],
   ["Can I see Robert’s LinkedIn?", /Contact section/],
-  ["What skills does he have?", /Python, TypeScript, and Java.*C# and \.NET/],
-  ["Does he know C# and .NET?", /C# and \.NET/],
-  ["Does he have experience with .NET?", /C# and \.NET/],
+  ["What skills does he have?", /Python, TypeScript, and Java.*FastAPI/],
   ["Does he have testing experience?", /Pytest, JUnit, Jest, and Playwright/],
   ["Has he used OAuth?", /OAuth 2\.0 and JWT/],
   ["What’s his rate?", /\$55–\$65/],
@@ -82,13 +80,16 @@ test("the API can answer the reported startup question without a model", async (
   assert.match((await response.json()).reply, /Factom/);
 });
 
-test("explains C# and .NET in the enterprise code evaluation case study", () => {
-  const overview = answer(turns("Tell me about Enterprise code evaluation."));
-  assert.match(overview.reply, /How I used C# and \.NET/);
-  assert.match(overview.reply, /Technical skills\n[^\n]*C#, \.NET/);
-  const direct = answer(turns("How did Robert use .NET in code evaluation?"));
-  assert.match(direct.reply, /C# with \.NET.*Pytest and JUnit/);
-  assert.equal(direct.link.href, "#project-1");
-  const followUp = answer(turns("Tell me about Enterprise code evaluation.", overview.reply, "What about C#?"));
-  assert.deepEqual(followUp, direct);
+test("healthcare case study and follow-ups respect the NDA", () => {
+  const question = "Does Robert have healthcare experience?";
+  const overview = answer(turns(question));
+  assert.match(overview.reply, /simulated EHR/);
+  assert.equal(overview.link.href, "#project-11");
+  const follow = text => answer(turns(question, overview.reply, text)).reply;
+  assert.match(follow("Who was the client?"), /NDA/);
+  assert.match(follow("How big was the team?"), /4-person/);
+  assert.match(follow("How long did it last?"), /7 months/);
+  assert.match(follow("What was the tech stack?"), /SMART on FHIR/);
+  assert.match(answer(turns("Show full details of the healthcare project")).reply, /Angular and TypeScript/);
+  assert.match(answer(turns("When did he work on Triad?")).reply, /December 2020/);
 });
